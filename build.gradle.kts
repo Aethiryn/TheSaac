@@ -1,5 +1,15 @@
 val lwjglVersion = "3.4.3"
-val lwjglNatives = "natives-linux"
+
+val os = System.getProperty("os.name")
+val arch = System.getProperty("os.arch")
+val lwjglNatives = when {
+    os.startsWith("Windows") ->
+        if (arch.contains("aarch64") || arch.contains("arm")) "natives-windows-arm64" else "natives-windows"
+    os.startsWith("Mac") || os.startsWith("Darwin") ->
+        if (arch.contains("aarch64") || arch.contains("arm")) "natives-macos-arm64" else "natives-macos"
+    else ->
+        if (arch.contains("aarch64") || arch.contains("arm")) "natives-linux-arm64" else "natives-linux"
+}
 
 plugins {
     id("java")
